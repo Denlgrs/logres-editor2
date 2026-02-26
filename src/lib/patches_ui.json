@@ -1,0 +1,17 @@
+[
+    {
+        "id": "AvoidMoveReq",
+        "name": "移動情報送信無効",
+        "enabled": false
+    },
+    {
+        "id": "AvoidBattle",
+        "name": "バトル回避",
+        "enabled": false
+    },
+    {
+        "id": "AvoidPVPBattle",
+        "name": "PVPバトル回避",
+        "enabled": false
+    }
+]

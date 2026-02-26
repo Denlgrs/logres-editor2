@@ -1,5 +1,6 @@
 <script lang="ts">
     import { invoke } from "@tauri-apps/api/core";
+    import patchesJson from '../lib/patches_ui.json';
 
     // パッチ定義
     type Patch = {
@@ -8,18 +9,8 @@
         enabled: boolean;
     };
 
-    let patches: Patch[] = [
-        {
-            id: "AvoidMoveReq",
-            name: "移動情報送信無効",
-            enabled: false
-        },
-        {
-            id: "AvoidBattle",
-            name: "バトル回避",
-            enabled: false
-        }
-    ];
+    // JSONから読み込んで型付け
+    let patches: Patch[] = patchesJson as Patch[];
 
     async function sendPatchState(patch: Patch) {
         await invoke("set_patch_enabled", {
