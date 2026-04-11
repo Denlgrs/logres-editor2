@@ -43,7 +43,7 @@
                         bind:group={patch.enabled}
                         on:change={() => sendPatchState(patch)}
                     />
-                    有効
+                    ON
                 </label>
 
                 <label>
@@ -55,7 +55,7 @@
                         on:change={() => sendPatchState(patch)}
                         checked={!patch.enabled}
                     />
-                    無効
+                    OFF
                 </label>
             </div>
         </div>
