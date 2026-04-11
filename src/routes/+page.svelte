@@ -1,6 +1,6 @@
 <script lang="ts">
     import { invoke } from "@tauri-apps/api/core";
-    import patchesJson from '../lib/patches_ui.json';
+    import { onMount } from "svelte";
 
     // パッチ定義
     type Patch = {
@@ -9,8 +9,15 @@
         enabled: boolean;
     };
 
-    // JSONから読み込んで型付け
-    let patches: Patch[] = patchesJson as Patch[];
+    let patches: Patch[] = [];
+
+	onMount(async () => {
+		try {
+			patches = await invoke<Patch[]>("load_patches");
+		} catch (e) {
+			console.error(e);
+		}
+	});
 
     async function sendPatchState(patch: Patch) {
         await invoke("set_patch_enabled", {

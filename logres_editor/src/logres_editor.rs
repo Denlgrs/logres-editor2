@@ -30,6 +30,14 @@ fn load_patches() -> PatchFile {
     serde_json::from_str(&json).expect("failed to parse patches.json")
 }
 
+pub fn load_ui() -> Vec<PatchUI> {
+    let path = get_path("patches_ui.json");
+
+    let json = std::fs::read_to_string(path).expect("failed to read patches_ui.json");
+
+    serde_json::from_str(&json).expect("failed to parse patches_ui.json")
+}
+
 fn parse_hex_usize(s: &str) -> usize {
     usize::from_str_radix(s.trim_start_matches("0x"), 16).unwrap()
 }
@@ -44,6 +52,13 @@ struct Patch {
 #[derive(Deserialize)]
 struct PatchFile {
     patches: HashMap<String, Patch>,
+}
+
+#[derive(Serialize, Deserialize)]
+pub struct PatchUI {
+    id: String,
+    name: String,
+    enabled: bool,
 }
 
 pub struct LogresEditor {
