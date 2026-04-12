@@ -1,5 +1,8 @@
 <script lang="ts">
     import { invoke } from "@tauri-apps/api/core";
+    import { onMount } from "svelte";
+
+	import { Switch } from '@skeletonlabs/skeleton-svelte';
 
     // パッチ定義
     type Patch = {
@@ -8,18 +11,15 @@
         enabled: boolean;
     };
 
-    let patches: Patch[] = [
-        {
-            id: "AvoidMoveReq",
-            name: "移動情報送信無効",
-            enabled: false
-        },
-        {
-            id: "AvoidBattle",
-            name: "バトル回避",
-            enabled: false
-        }
-    ];
+    let patches: Patch[] = [];
+
+	onMount(async () => {
+		try {
+			patches = await invoke<Patch[]>("load_patches");
+		} catch (e) {
+			console.error(e);
+		}
+	});
 
     async function sendPatchState(patch: Patch) {
         await invoke("set_patch_enabled", {
@@ -29,57 +29,41 @@
     }
 </script>
 
-<div class="container">
+<div class="container min-h-screen flex flex-col justify-center gap-6 p-4">
     {#each patches as patch (patch.id)}
-        <div class="patch">
-            <div class="patch-name">
+        <div class="patch
+			flex justify-between items-center
+			hover:bg-gray-800 transition
+			border border-gray-700 shadow-md
+			px-4 py-3 rounded-xl
+			">
+            <div class="patch-name text-gray-100">
                 {patch.name}
             </div>
 
-            <div class="radio-group">
-                <label>
-                    <input
-                        type="radio"
-                        name={patch.id}
-                        value={true}
-                        bind:group={patch.enabled}
-                        on:change={() => sendPatchState(patch)}
-                    />
-                    有効
-                </label>
+			<div class={`flex items-center transition rounded-full
+				${patch.enabled ? "shadow-[0_0_8px_rgba(34,211,238,0.8),0_0_20px_rgba(34,211,238,0.4)]" : ""}
+			`}>
+				<Switch checked={patch.enabled} onCheckedChange={(details) => {
+					patch.enabled = details.checked;
+					sendPatchState(patch);
+				}}>
+					<Switch.Control class={`
+							w-10 h-6 transition
+							${patch.enabled ? "bg-cyan-400" : "bg-gray-600"}
+					`}>
+						<Switch.Thumb />
+					</Switch.Control>
+					<Switch.HiddenInput />
+				</Switch>
+			</div>
 
-                <label>
-                    <input
-                        type="radio"
-                        name={patch.id}
-                        value={false}
-                        bind:group={patch.enabled}
-                        on:change={() => sendPatchState(patch)}
-                        checked={!patch.enabled}
-                    />
-                    無効
-                </label>
-            </div>
         </div>
     {/each}
 </div>
 
 <style>
-    .container {
-        padding: 16px;
-    }
-
-    .patch {
-        margin-bottom: 20px;
-    }
-
     .patch-name {
         font-weight: bold;
-        margin-bottom: 6px;
-    }
-
-    .radio-group {
-        display: flex;
-        gap: 16px;
     }
 </style>
