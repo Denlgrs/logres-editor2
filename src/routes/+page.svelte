@@ -41,12 +41,17 @@
                 {patch.name}
             </div>
 
-			<div class="right-0">
+			<div class={`flex items-center transition rounded-full
+				${patch.enabled ? "shadow-[0_0_8px_rgba(34,211,238,0.8),0_0_20px_rgba(34,211,238,0.4)]" : ""}
+			`}>
 				<Switch checked={patch.enabled} onCheckedChange={(details) => {
 					patch.enabled = details.checked;
 					sendPatchState(patch);
 				}}>
-					<Switch.Control>
+					<Switch.Control class={`
+							w-10 h-6 transition
+							${patch.enabled ? "bg-cyan-400" : "bg-gray-600"}
+					`}>
 						<Switch.Thumb />
 					</Switch.Control>
 					<Switch.HiddenInput />
