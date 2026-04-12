@@ -29,13 +29,13 @@
     }
 </script>
 
-<div class="container">
+<div class="container min-h-screen flex flex-col justify-center gap-6 p-4">
     {#each patches as patch (patch.id)}
         <div class="patch
 			flex justify-between items-center
 			hover:bg-gray-800 transition
 			border border-gray-700 shadow-md
-			px-4 py-2 rounded-xl
+			px-4 py-3 rounded-xl
 			">
             <div class="patch-name text-gray-100">
                 {patch.name}
@@ -63,16 +63,7 @@
 </div>
 
 <style>
-    .container {
-        padding: 16px;
-    }
-
-    .patch {
-        margin-bottom: 20px;
-    }
-
     .patch-name {
         font-weight: bold;
-        margin-bottom: 6px;
     }
 </style>
