@@ -2,6 +2,8 @@
     import { invoke } from "@tauri-apps/api/core";
     import { onMount } from "svelte";
 
+	import { Switch } from '@skeletonlabs/skeleton-svelte';
+
     // パッチ定義
     type Patch = {
         id: string;
@@ -34,30 +36,18 @@
                 {patch.name}
             </div>
 
-            <div class="radio-group">
-                <label>
-                    <input
-                        type="radio"
-                        name={patch.id}
-                        value={true}
-                        bind:group={patch.enabled}
-                        on:change={() => sendPatchState(patch)}
-                    />
-                    ON
-                </label>
+			<div class="flex flex-col items-center">
+				<Switch checked={patch.enabled} onCheckedChange={(details) => {
+					patch.enabled = details.checked;
+					sendPatchState(patch);
+				}}>
+					<Switch.Control>
+						<Switch.Thumb />
+					</Switch.Control>
+					<Switch.HiddenInput />
+				</Switch>
+			</div>
 
-                <label>
-                    <input
-                        type="radio"
-                        name={patch.id}
-                        value={false}
-                        bind:group={patch.enabled}
-                        on:change={() => sendPatchState(patch)}
-                        checked={!patch.enabled}
-                    />
-                    OFF
-                </label>
-            </div>
         </div>
     {/each}
 </div>
@@ -74,10 +64,6 @@
     .patch-name {
         font-weight: bold;
         margin-bottom: 6px;
-    }
-
-    .radio-group {
-        display: flex;
-        gap: 16px;
+		opacity: 0.8;
     }
 </style>
