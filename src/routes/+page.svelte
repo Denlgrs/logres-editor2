@@ -31,12 +31,17 @@
 
 <div class="container">
     {#each patches as patch (patch.id)}
-        <div class="patch">
-            <div class="patch-name">
+        <div class="patch
+			flex justify-between items-center
+			hover:bg-gray-800 transition
+			border border-gray-700 shadow-md
+			px-4 py-2 rounded-xl
+			">
+            <div class="patch-name text-gray-100">
                 {patch.name}
             </div>
 
-			<div class="flex flex-col items-center">
+			<div class="right-0">
 				<Switch checked={patch.enabled} onCheckedChange={(details) => {
 					patch.enabled = details.checked;
 					sendPatchState(patch);
@@ -64,6 +69,5 @@
     .patch-name {
         font-weight: bold;
         margin-bottom: 6px;
-		opacity: 0.8;
     }
 </style>
